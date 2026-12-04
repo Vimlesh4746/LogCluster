@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Potential Anomalies · LogCluster{% endblock %}{% block body %}
+<h2 class="page-title">Potential Anomalies</h2>
+<div class="alert alert-warning">DBSCAN noise points (label -1) are messages that do not sit in any dense group. They are <strong>potential anomalies</strong> worth reviewing, not confirmed attacks or faults.</div>
+{% if not ready %}{% include '_empty.html' %}{% else %}{% include '_logtable.html' %}{% endif %}{% endblock %}

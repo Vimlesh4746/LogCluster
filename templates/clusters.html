@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Clusters · LogCluster{% endblock %}{% block body %}
+<h2 class="page-title">Cluster Analysis</h2>
+{% if not ready %}{% include '_empty.html' %}{% else %}
+<div class="panel mb-3"><h6>Records per cluster</h6><div class="chart-box"><canvas id="distChart"></canvas></div></div>
+<div class="panel"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Cluster</th><th>Records</th><th>Share</th><th>Representative messages</th><th></th></tr></thead><tbody>
+{% for c in summary %}<tr>
+<td>{% if c.cluster == -1 %}<span class="badge bg-warning text-dark">-1 noise</span>{% else %}<span class="badge bg-info text-dark">{{ c.cluster }}</span>{% endif %}</td>
+<td>{{ c.count }}</td><td>{{ c.percent }}%</td>
+<td>{% for r in c.representatives %}<div class="logline">{{ r[:200] }}</div>{% endfor %}</td>
+<td><a class="btn btn-sm btn-outline-info" href="{{ url_for('explorer') }}?cluster={{ c.cluster }}">View records</a></td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endif %}{% endblock %}

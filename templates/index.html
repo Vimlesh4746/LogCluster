@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<section class="hero">
+  <h1>Group similar log messages. Surface the ones that don’t belong.</h1>
+  <p>LogCluster turns raw system logs into TF-IDF vectors, groups them with DBSCAN, and flags noise points as potential anomalies for review. Built on the LogHub BGL format.</p>
+  <div class="d-flex gap-2 flex-wrap"><a class="btn btn-lc btn-lg" href="{{ url_for('upload') }}">Upload dataset</a><a class="btn btn-outline-info btn-lg" href="{{ url_for('dashboard') }}">Open dashboard</a></div>
+</section>
+<div class="row g-3 mt-2">
+  {% for t, d in [('1. Preprocess','Strip timestamps, node ids, hex values and numbers; keep the original line.'),('2. Vectorise','TF-IDF with unigrams and bigrams, stored as a sparse matrix.'),('3. Cluster','DBSCAN with cosine distance. You choose eps and min_samples.'),('4. Review','Noise points (label -1) become potential anomalies, not confirmed attacks.')] %}
+  <div class="col-md-6 col-xl-3"><div class="panel h-100"><h6>{{ t }}</h6><p class="text-muted mb-0">{{ d }}</p></div></div>{% endfor %}
+</div>
+{% endblock %}

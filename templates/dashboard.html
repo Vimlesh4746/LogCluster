@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}Dashboard · LogCluster{% endblock %}{% block body %}
+<h2 class="page-title">Dashboard</h2>
+{% if not ready %}{% include '_empty.html' %}{% else %}
+<p class="text-muted" id="meta"></p>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl-3"><div class="stat"><span id="s-total">–</span><small>Logs processed</small></div></div>
+  <div class="col-6 col-xl-3"><div class="stat blue"><span id="s-clusters">–</span><small>Clusters discovered</small></div></div>
+  <div class="col-6 col-xl-3"><div class="stat warn"><span id="s-anom">–</span><small>Potential anomalies</small></div></div>
+  <div class="col-6 col-xl-3"><div class="stat"><span id="s-noise">–</span><small>Noise percentage</small></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-8"><div class="panel"><h6>Cluster distribution</h6><div class="chart-box"><canvas id="distChart"></canvas></div></div></div>
+  <div class="col-xl-4"><div class="panel h-100"><h6>Cluster vs noise share</h6><div class="chart-box"><canvas id="shareChart"></canvas></div></div></div>
+</div>
+<div class="panel mt-3" id="evalBox" hidden><h6>Post-hoc evaluation (BGL alert labels, not used in training)</h6><p class="mb-0" id="evalText"></p></div>
+{% endif %}
+<div class="panel mt-3"><h6>Recent analyses</h6>
+{% if runs %}<div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead><tr><th>Time</th><th>Dataset</th><th>Logs</th><th>Clusters</th><th>Anomalies</th><th>Noise %</th><th>eps</th><th>min_samples</th></tr></thead><tbody>
+{% for r in runs %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted mb-0">No runs recorded yet.</p>{% endif %}</div>
+{% endblock %}

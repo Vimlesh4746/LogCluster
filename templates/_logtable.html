@@ -1,0 +1,13 @@
+<div class="panel" id="logApp" data-anomaly="{{ 1 if anomaly_only else 0 }}">
+  <div class="row g-2 mb-3">
+    <div class="col-md-5"><input id="q" class="form-control" placeholder="Search original log messages"></div>
+    {% if not anomaly_only %}
+    <div class="col-md-3"><select id="cluster" class="form-select"><option value="all">All clusters</option>{% for c in cluster_ids %}<option value="{{ c }}">{{ 'Noise (-1)' if c == -1 else 'Cluster ' ~ c }}</option>{% endfor %}</select></div>
+    <div class="col-md-2 d-flex align-items-center"><div class="form-check"><input class="form-check-input" type="checkbox" id="anomOnly"><label class="form-check-label" for="anomOnly">Anomalies only</label></div></div>
+    {% endif %}
+    <div class="col-md-2"><button class="btn btn-lc w-100" id="apply">Apply</button></div>
+  </div>
+  <p class="small text-muted" id="count"></p>
+  <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>#</th><th>Original message</th><th>Processed message</th><th>Cluster</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="d-flex justify-content-between align-items-center"><button class="btn btn-sm btn-outline-info" id="prev">Previous</button><span class="small" id="pager"></span><button class="btn btn-sm btn-outline-info" id="next">Next</button></div>
+</div>

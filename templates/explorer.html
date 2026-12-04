@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Log Explorer · LogCluster{% endblock %}{% block body %}
+<h2 class="page-title">Log Explorer</h2>
+{% if not ready %}{% include '_empty.html' %}{% else %}{% include '_logtable.html' %}{% endif %}{% endblock %}

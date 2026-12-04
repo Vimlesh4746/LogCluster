@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Reports · LogCluster{% endblock %}{% block body %}
+<h2 class="page-title">Reports</h2>
+{% if not ready %}{% include '_empty.html' %}{% else %}
+<div class="row g-3">
+{% for f, t, d in [('report.pdf','PDF analysis report','Summary, parameters, cluster table and anomaly sample.'),('clusters.csv','Cluster report (CSV)','Cluster ids, sizes and representative messages.'),('anomalies.csv','Potential anomaly report (CSV)','Every noise record with its processed message.')] %}
+<div class="col-lg-4"><div class="panel h-100"><h6>{{ t }}</h6><p class="text-muted">{{ d }}</p><a class="btn btn-lc" href="{{ url_for('download', kind=f) }}">Download</a></div></div>{% endfor %}
+</div>{% endif %}{% endblock %}
